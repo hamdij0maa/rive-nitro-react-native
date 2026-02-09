@@ -62,6 +62,8 @@ namespace margelo::nitro::rive { class HybridViewModelTriggerPropertySpec; }
 namespace margelo::nitro::rive { struct ReferencedAssetsType; }
 // Forward declaration of `ResolvedReferencedAsset` to properly resolve imports.
 namespace margelo::nitro::rive { struct ResolvedReferencedAsset; }
+// Forward declaration of `RiveEnumDefinition` to properly resolve imports.
+namespace margelo::nitro::rive { struct RiveEnumDefinition; }
 // Forward declaration of `RiveErrorType` to properly resolve imports.
 namespace margelo::nitro::rive { enum class RiveErrorType; }
 // Forward declaration of `RiveError` to properly resolve imports.
@@ -139,6 +141,7 @@ namespace RNRive { class HybridViewModelTriggerPropertySpec_cxx; }
 #include "HybridViewModelTriggerPropertySpec.hpp"
 #include "ReferencedAssetsType.hpp"
 #include "ResolvedReferencedAsset.hpp"
+#include "RiveEnumDefinition.hpp"
 #include "RiveError.hpp"
 #include "RiveErrorType.hpp"
 #include "RiveEventType.hpp"
@@ -344,6 +347,17 @@ namespace margelo::nitro::rive::bridge::swift {
     return vector;
   }
   
+  // pragma MARK: std::vector<RiveEnumDefinition>
+  /**
+   * Specialized version of `std::vector<RiveEnumDefinition>`.
+   */
+  using std__vector_RiveEnumDefinition_ = std::vector<RiveEnumDefinition>;
+  inline std::vector<RiveEnumDefinition> create_std__vector_RiveEnumDefinition_(size_t size) noexcept {
+    std::vector<RiveEnumDefinition> vector;
+    vector.reserve(size);
+    return vector;
+  }
+  
   // pragma MARK: std::shared_ptr<HybridRiveFileSpec>
   /**
    * Specialized version of `std::shared_ptr<HybridRiveFileSpec>`.
@@ -381,6 +395,15 @@ namespace margelo::nitro::rive::bridge::swift {
   }
   inline Result_std__shared_ptr_HybridBindableArtboardSpec__ create_Result_std__shared_ptr_HybridBindableArtboardSpec__(const std::exception_ptr& error) noexcept {
     return Result<std::shared_ptr<HybridBindableArtboardSpec>>::withError(error);
+  }
+  
+  // pragma MARK: Result<std::vector<RiveEnumDefinition>>
+  using Result_std__vector_RiveEnumDefinition__ = Result<std::vector<RiveEnumDefinition>>;
+  inline Result_std__vector_RiveEnumDefinition__ create_Result_std__vector_RiveEnumDefinition__(const std::vector<RiveEnumDefinition>& value) noexcept {
+    return Result<std::vector<RiveEnumDefinition>>::withValue(value);
+  }
+  inline Result_std__vector_RiveEnumDefinition__ create_Result_std__vector_RiveEnumDefinition__(const std::exception_ptr& error) noexcept {
+    return Result<std::vector<RiveEnumDefinition>>::withError(error);
   }
   
   // pragma MARK: std::shared_ptr<Promise<std::shared_ptr<HybridRiveFileSpec>>>

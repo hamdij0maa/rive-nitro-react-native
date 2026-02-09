@@ -74,6 +74,10 @@ abstract class HybridRiveFileSpec: HybridObject() {
   @DoNotStrip
   @Keep
   abstract fun getBindableArtboard(name: String): HybridBindableArtboardSpec
+  
+  @DoNotStrip
+  @Keep
+  abstract fun getEnums(): Array<RiveEnumDefinition>
 
   private external fun initHybrid(): HybridData
 
