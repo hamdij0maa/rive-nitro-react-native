@@ -9,6 +9,7 @@ import com.facebook.proguard.annotations.DoNotStrip
 class HybridViewModelStringProperty(private val viewModelString: ViewModelStringProperty) :
   HybridViewModelStringPropertySpec(),
   BaseHybridViewModelProperty<String> by BaseHybridViewModelPropertyImpl() {
+
   override var value: String
     get() = viewModelString.value
     set(value) {
