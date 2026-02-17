@@ -44,7 +44,9 @@ abstract class HybridRiveFileFactorySpec: HybridObject() {
   }
 
   // Properties
-  
+  @get:DoNotStrip
+  @get:Keep
+  abstract val backend: String
 
   // Methods
   @DoNotStrip
