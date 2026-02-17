@@ -19,6 +19,7 @@ namespace margelo::nitro::rive { class HybridViewModelInstanceSpec; }
 #include <memory>
 #include "HybridViewModelInstanceSpec.hpp"
 #include <optional>
+#include <NitroModules/Promise.hpp>
 
 #include "RNRive-Swift-Cxx-Umbrella.hpp"
 
@@ -81,6 +82,14 @@ namespace margelo::nitro::rive {
     // Methods
     inline std::optional<std::shared_ptr<HybridViewModelInstanceSpec>> createInstanceByIndex(double index) override {
       auto __result = _swiftPart.createInstanceByIndex(std::forward<decltype(index)>(index));
+      if (__result.hasError()) [[unlikely]] {
+        std::rethrow_exception(__result.error());
+      }
+      auto __value = std::move(__result.value());
+      return __value;
+    }
+    inline std::shared_ptr<Promise<std::optional<std::shared_ptr<HybridViewModelInstanceSpec>>>> createInstanceByIndexAsync(double index) override {
+      auto __result = _swiftPart.createInstanceByIndexAsync(std::forward<decltype(index)>(index));
       if (__result.hasError()) [[unlikely]] {
         std::rethrow_exception(__result.error());
       }

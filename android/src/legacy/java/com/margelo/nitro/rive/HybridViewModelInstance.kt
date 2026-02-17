@@ -5,6 +5,7 @@ import androidx.annotation.Keep
 import app.rive.runtime.kotlin.core.ViewModelInstance
 import app.rive.runtime.kotlin.core.errors.ViewModelException
 import com.facebook.proguard.annotations.DoNotStrip
+import com.margelo.nitro.core.Promise
 
 @Keep
 @DoNotStrip
@@ -60,8 +61,17 @@ class HybridViewModelInstance(val viewModelInstance: ViewModelInstance) : Hybrid
     HybridViewModelArtboardProperty(viewModelInstance.getArtboardProperty(path))
   }
 
+  // Deprecated: Use viewModelAsync instead
   override fun viewModel(path: String) = getPropertyOrNull {
     HybridViewModelInstance(viewModelInstance.getInstanceProperty(path))
+  }
+
+  override fun viewModelAsync(path: String): Promise<HybridViewModelInstanceSpec?> {
+    return Promise.async {
+      getPropertyOrNull {
+        HybridViewModelInstance(viewModelInstance.getInstanceProperty(path))
+      }
+    }
   }
 
   override fun replaceViewModel(path: String, instance: HybridViewModelInstanceSpec) {

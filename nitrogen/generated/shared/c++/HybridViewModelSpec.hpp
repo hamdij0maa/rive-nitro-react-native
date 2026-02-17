@@ -20,6 +20,7 @@ namespace margelo::nitro::rive { class HybridViewModelInstanceSpec; }
 #include <memory>
 #include "HybridViewModelInstanceSpec.hpp"
 #include <optional>
+#include <NitroModules/Promise.hpp>
 
 namespace margelo::nitro::rive {
 
@@ -55,6 +56,7 @@ namespace margelo::nitro::rive {
     public:
       // Methods
       virtual std::optional<std::shared_ptr<HybridViewModelInstanceSpec>> createInstanceByIndex(double index) = 0;
+      virtual std::shared_ptr<Promise<std::optional<std::shared_ptr<HybridViewModelInstanceSpec>>>> createInstanceByIndexAsync(double index) = 0;
       virtual std::optional<std::shared_ptr<HybridViewModelInstanceSpec>> createInstanceByName(const std::string& name) = 0;
       virtual std::optional<std::shared_ptr<HybridViewModelInstanceSpec>> createDefaultInstance() = 0;
       virtual std::optional<std::shared_ptr<HybridViewModelInstanceSpec>> createInstance() = 0;

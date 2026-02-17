@@ -35,8 +35,10 @@ export interface RiveFile
   extends HybridObject<{ ios: 'swift'; android: 'kotlin' }> {
   /** The number of view models in the Rive file */
   readonly viewModelCount?: number;
-  /** Get a view model by index */
+  /** @deprecated Use viewModelByIndexAsync instead */
   viewModelByIndex(index: number): ViewModel | undefined;
+  /** Get a view model by index */
+  viewModelByIndexAsync(index: number): Promise<ViewModel | undefined>;
   /** Get a view model by name */
   viewModelByName(name: string): ViewModel | undefined;
   /** Returns the default view model for the provided artboard */

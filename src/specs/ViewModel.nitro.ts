@@ -14,8 +14,10 @@ export interface ViewModel
   readonly instanceCount: number;
   /** The name of the view model */
   readonly modelName: string;
-  /** Create a new instance of the view model by index */
+  /** @deprecated Use createInstanceByIndexAsync instead */
   createInstanceByIndex(index: number): ViewModelInstance | undefined;
+  /** Create a new instance of the view model by index */
+  createInstanceByIndexAsync(index: number): Promise<ViewModelInstance | undefined>;
   /** Create a new instance of the view model by name */
   createInstanceByName(name: string): ViewModelInstance | undefined;
   /** Create the default instance of the view model */
@@ -60,11 +62,13 @@ export interface ViewModelInstance
   /** Get an artboard property from the view model instance at the given path */
   artboardProperty(path: string): ViewModelArtboardProperty | undefined;
 
+  /** @deprecated Use viewModelAsync instead */
+  viewModel(path: string): ViewModelInstance | undefined;
   /**
    * Get a nested ViewModel instance at the given path.
    * Supports path notation with "/" for nested access (e.g., "Parent/Child").
    */
-  viewModel(path: string): ViewModelInstance | undefined;
+  viewModelAsync(path: string): Promise<ViewModelInstance | undefined>;
 
   /**
    * Replace the ViewModel instance at the given path with a new instance.

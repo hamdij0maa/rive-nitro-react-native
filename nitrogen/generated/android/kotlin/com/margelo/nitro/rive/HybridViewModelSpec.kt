@@ -10,6 +10,7 @@ package com.margelo.nitro.rive
 import androidx.annotation.Keep
 import com.facebook.jni.HybridData
 import com.facebook.proguard.annotations.DoNotStrip
+import com.margelo.nitro.core.Promise
 import com.margelo.nitro.core.HybridObject
 
 /**
@@ -58,6 +59,10 @@ abstract class HybridViewModelSpec: HybridObject() {
   @DoNotStrip
   @Keep
   abstract fun createInstanceByIndex(index: Double): HybridViewModelInstanceSpec?
+  
+  @DoNotStrip
+  @Keep
+  abstract fun createInstanceByIndexAsync(index: Double): Promise<HybridViewModelInstanceSpec?>
   
   @DoNotStrip
   @Keep
