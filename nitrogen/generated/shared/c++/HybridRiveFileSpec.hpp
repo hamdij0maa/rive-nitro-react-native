@@ -33,6 +33,7 @@ namespace margelo::nitro::rive { struct RiveEnumDefinition; }
 #include "ReferencedAssetsType.hpp"
 #include "HybridBindableArtboardSpec.hpp"
 #include "RiveEnumDefinition.hpp"
+#include <NitroModules/Promise.hpp>
 
 namespace margelo::nitro::rive {
 
@@ -72,7 +73,7 @@ namespace margelo::nitro::rive {
       virtual std::optional<std::shared_ptr<HybridViewModelSpec>> defaultArtboardViewModel(const std::optional<ArtboardBy>& artboardBy) = 0;
       virtual void updateReferencedAssets(const ReferencedAssetsType& referencedAssets) = 0;
       virtual std::shared_ptr<HybridBindableArtboardSpec> getBindableArtboard(const std::string& name) = 0;
-      virtual std::vector<RiveEnumDefinition> getEnums() = 0;
+      virtual std::shared_ptr<Promise<std::vector<RiveEnumDefinition>>> getEnums() = 0;
 
     protected:
       // Hybrid Setup
