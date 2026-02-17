@@ -17,7 +17,9 @@ export interface ViewModel
   /** @deprecated Use createInstanceByIndexAsync instead */
   createInstanceByIndex(index: number): ViewModelInstance | undefined;
   /** Create a new instance of the view model by index */
-  createInstanceByIndexAsync(index: number): Promise<ViewModelInstance | undefined>;
+  createInstanceByIndexAsync(
+    index: number
+  ): Promise<ViewModelInstance | undefined>;
   /** Create a new instance of the view model by name */
   createInstanceByName(name: string): ViewModelInstance | undefined;
   /** Create the default instance of the view model */
