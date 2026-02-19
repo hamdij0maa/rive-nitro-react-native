@@ -19,7 +19,9 @@ public protocol HybridRiveFileSpec_protocol: HybridObject {
   func viewModelByIndex(index: Double) throws -> (any HybridViewModelSpec)?
   func viewModelByIndexAsync(index: Double) throws -> Promise<(any HybridViewModelSpec)?>
   func viewModelByName(name: String) throws -> (any HybridViewModelSpec)?
+  func viewModelByNameAsync(name: String) throws -> Promise<(any HybridViewModelSpec)?>
   func defaultArtboardViewModel(artboardBy: ArtboardBy?) throws -> (any HybridViewModelSpec)?
+  func defaultArtboardViewModelAsync(artboardBy: ArtboardBy?) throws -> Promise<(any HybridViewModelSpec)?>
   func updateReferencedAssets(referencedAssets: ReferencedAssetsType) throws -> Void
   func getBindableArtboard(name: String) throws -> (any HybridBindableArtboardSpec)
   func getEnums() throws -> Promise<[RiveEnumDefinition]>

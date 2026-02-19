@@ -20,12 +20,20 @@ export interface ViewModel
   createInstanceByIndexAsync(
     index: number
   ): Promise<ViewModelInstance | undefined>;
-  /** Create a new instance of the view model by name */
+  /** @deprecated Use createInstanceByNameAsync instead */
   createInstanceByName(name: string): ViewModelInstance | undefined;
-  /** Create the default instance of the view model */
+  /** Create a new instance of the view model by name */
+  createInstanceByNameAsync(
+    name: string
+  ): Promise<ViewModelInstance | undefined>;
+  /** @deprecated Use createDefaultInstanceAsync instead */
   createDefaultInstance(): ViewModelInstance | undefined;
-  /** Create an empty/new view model instance */
+  /** Create the default instance of the view model */
+  createDefaultInstanceAsync(): Promise<ViewModelInstance | undefined>;
+  /** @deprecated Use createInstanceAsync instead */
   createInstance(): ViewModelInstance | undefined;
+  /** Create an empty/new view model instance */
+  createInstanceAsync(): Promise<ViewModelInstance | undefined>;
 }
 
 /**

@@ -39,10 +39,16 @@ export interface RiveFile
   viewModelByIndex(index: number): ViewModel | undefined;
   /** Get a view model by index */
   viewModelByIndexAsync(index: number): Promise<ViewModel | undefined>;
-  /** Get a view model by name */
+  /** @deprecated Use viewModelByNameAsync instead */
   viewModelByName(name: string): ViewModel | undefined;
-  /** Returns the default view model for the provided artboard */
+  /** Get a view model by name */
+  viewModelByNameAsync(name: string): Promise<ViewModel | undefined>;
+  /** @deprecated Use defaultArtboardViewModelAsync instead */
   defaultArtboardViewModel(artboardBy?: ArtboardBy): ViewModel | undefined;
+  /** Returns the default view model for the provided artboard */
+  defaultArtboardViewModelAsync(
+    artboardBy?: ArtboardBy
+  ): Promise<ViewModel | undefined>;
   updateReferencedAssets(referencedAssets: ReferencedAssetsType): void;
 
   /** The number of artboards in the Rive file */

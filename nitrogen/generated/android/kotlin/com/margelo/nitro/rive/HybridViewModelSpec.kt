@@ -70,11 +70,23 @@ abstract class HybridViewModelSpec: HybridObject() {
   
   @DoNotStrip
   @Keep
+  abstract fun createInstanceByNameAsync(name: String): Promise<HybridViewModelInstanceSpec?>
+  
+  @DoNotStrip
+  @Keep
   abstract fun createDefaultInstance(): HybridViewModelInstanceSpec?
   
   @DoNotStrip
   @Keep
+  abstract fun createDefaultInstanceAsync(): Promise<HybridViewModelInstanceSpec?>
+  
+  @DoNotStrip
+  @Keep
   abstract fun createInstance(): HybridViewModelInstanceSpec?
+  
+  @DoNotStrip
+  @Keep
+  abstract fun createInstanceAsync(): Promise<HybridViewModelInstanceSpec?>
 
   private external fun initHybrid(): HybridData
 
